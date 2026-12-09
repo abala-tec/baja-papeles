@@ -1,0 +1,19 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Salidas del script
+*.pdf
+debug_final.png
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
