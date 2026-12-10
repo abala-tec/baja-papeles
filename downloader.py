@@ -27,7 +27,8 @@ def main() -> int:
         print(f"ERROR: no se encontró el entorno virtual en {VENV_PYTHON}")
         return 1
 
-    lines = [l.strip() for l in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()]
+    input_file = Path(sys.argv[1])
+    lines = [l.strip() for l in input_file.read_text(encoding="utf-8").splitlines()]
     requests = [l for l in lines if l]
     failed = []
     for i, req in enumerate(requests, 1):
@@ -35,6 +36,9 @@ def main() -> int:
         # cwd=HERE: los PDF y debug_final.png quedan junto a los scripts
         if subprocess.run([str(VENV_PYTHON), str(HERE / "submit_request.py"), URL, req], cwd=HERE).returncode:
             failed.append(req)
+        else:
+            # Se reescribe tras cada éxito para que un Ctrl+C no pierda el progreso
+            input_file.write_text("\n".join(failed + requests[i:]), encoding="utf-8")
 
     print(f"\nTerminado: {len(requests) - len(failed)} bien, {len(failed)} con error.")
     for req in failed:
