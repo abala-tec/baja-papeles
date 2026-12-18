@@ -11,7 +11,7 @@ __pycache__/
 
 # Salidas del script
 *.pdf
-debug_final.png
+debug*.png
 
 # Editor / sistema
 .vscode/

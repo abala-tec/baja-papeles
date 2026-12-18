@@ -10,7 +10,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-URL = "https://sci-hub.mx/"  # URL de la página con el formulario (textarea id="request")
+URL = "https://xxxx.mx/"  # URL de la página con el formulario (textarea id="request")
 
 HERE = Path(__file__).resolve().parent
 VENV_PYTHON = HERE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")

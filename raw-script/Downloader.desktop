@@ -2,6 +2,6 @@
 Type=Application
 Name=Downloader
 Comment=Suelta aquí un .txt con peticiones
-Exec=/home/poncho/tec/research/paper-downloader/.venv/bin/python /home/poncho/tec/research/paper-downloader/downloader.py %f
+Exec=/home/poncho/tec/research/paper-downloader/raw-script/.venv/bin/python /home/poncho/tec/research/paper-downloader/raw-script/downloader.py %f
 Icon=document-save
 Terminal=false
