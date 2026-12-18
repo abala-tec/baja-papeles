@@ -4,16 +4,26 @@ CLI para bajar PDFs de papers desde cualquier proyecto. Lo puede usar cualquier 
 
 ## Instalación
 
-Requiere Google Chrome. Selenium Manager baja el chromedriver solo.
+Requiere Python 3.10 o más nuevo y Google Chrome. Deja esta carpeta en un lugar fijo: si la mueves, el comando deja de funcionar.
 
+**Linux**
 ```sh
-cd /home/poncho/tec/research/paper-downloader/cli
+cd ruta/a/cli
 python3 -m venv .venv
 .venv/bin/pip install -e .
-ln -sf "$PWD/.venv/bin/paper-download" ~/.local/bin/paper-download
+ln -sf "$PWD/.venv/bin/paper-download" ~/.local/bin/paper-download   # ~/.local/bin debe estar en el PATH
 ```
 
-El venv es necesario porque el Python del sistema no deja instalar paquetes con `pip install --user` (PEP 668). El enlace en `~/.local/bin` hace que el comando funcione desde cualquier carpeta. Con `-e`, los cambios al código se aplican sin reinstalar.
+**Windows (PowerShell)**
+```powershell
+cd ruta\a\cli
+py -m venv .venv
+.venv\Scripts\pip install -e .
+# Agrega .venv\Scripts al PATH de usuario y abre una terminal nueva:
+[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$PWD\.venv\Scripts", "User")
+```
+
+El comando funciona desde cualquier proyecto, aunque ese proyecto tenga su propio venv activado: el ejecutable siempre usa el Python de `cli/.venv`. Con `-e`, los cambios al código se aplican sin reinstalar.
 
 ## Uso
 
