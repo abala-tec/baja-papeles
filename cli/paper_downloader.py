@@ -16,7 +16,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-URL = "https://xxxx.mx/"  # URL de la página con el formulario (textarea id="request")
+URL = "https://sci-hub.mx"  # URL de la página con el formulario (textarea id="request")
 
 EPILOG = """\
 ejemplos:

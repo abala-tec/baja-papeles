@@ -1,0 +1,17 @@
+[package]
+name = "pdown"
+version = "0.1.0"
+edition = "2021"
+description = "Descarga PDFs de papers a partir de DOIs (o cualquier petición de texto)."
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+headless_chrome = "1"
+ureq = "2"
+url = "2"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1

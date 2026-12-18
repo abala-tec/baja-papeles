@@ -17,3 +17,9 @@ debug*.png
 .vscode/
 .idea/
 .DS_Store
+
+# Rust: ignora todo target/ salvo el ejecutable de release
+cli-rust/target/*
+!cli-rust/target/release/
+cli-rust/target/release/*
+!cli-rust/target/release/pdown
